@@ -34,10 +34,10 @@ The Socket Firewall docker image can be used for running on-prem. It can be foun
 
 ## Setup and Usage Guides
 
-- [Wrapper Mode](Wrapper-Mode.md) - Run package manager commands through the proxy with automatic configuration
+- [Wrapper Mode](Wrapper-Mode) - Run package manager commands through the proxy with automatic configuration
 - Server and Client Setup
-  - [Service Setup](Service-Setup.md) - Run Socket Firewall as a persistent service
-  - [Client Setup](Client-Setup.md) - Configure clients to use the Socket Firewall proxy
+  - [Service Setup](Service-Setup) - Run Socket Firewall as a persistent service
+  - [Client Setup](Client-Setup) - Configure clients to use the Socket Firewall proxy
 
 ## Footnotes
 
