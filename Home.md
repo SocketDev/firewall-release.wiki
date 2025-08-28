@@ -10,13 +10,13 @@ Socket Firewall is an HTTP/HTTPS proxy server that intercepts package manager re
 | JavaScript/TypeScript | pnpm            | :white_check_mark: | :white_check_mark:  | :white_check_mark:   |
 | Python                | uv              | :white_check_mark: | :white_check_mark:  | :white_check_mark:   |
 | Python                | pip             | :white_check_mark: | :white_check_mark:  | :white_check_mark:   |
-| Python                | Poetry          | :x:[^1]           | :x:[^1]            | :x:[^1]             |
+| Python                | Poetry          | :x: [^1]           | :x: [^1]            | :x: [^1]             |
 | Go                    | Go Modules      | :white_check_mark: | :white_check_mark:  | :white_check_mark:   |
-| Java                  | Maven           | :x:[^2]           | :white_check_mark:  | :x:[^3]             |
-| Java                  | Gradle          | :x:[^2]           | :white_check_mark:  | :x:[^3]             |
-| Ruby                  | gem             | :white_check_mark: | :white_check_mark:  | :x:[^4]             |
-| Ruby                  | Bundler         | :white_check_mark: | :white_check_mark:  | :x:[^4]             |
-| Rust                  | Cargo           | :white_check_mark: | :white_check_mark:  | :x:[^5]             |
+| Java                  | Maven           | :x: [^2]           | :white_check_mark:  | :x: [^3]             |
+| Java                  | Gradle          | :x: [^2]           | :white_check_mark:  | :x: [^3]             |
+| Ruby                  | gem             | :white_check_mark: | :white_check_mark:  | :x: [^4]             |
+| Ruby                  | Bundler         | :white_check_mark: | :white_check_mark:  | :x: [^4]             |
+| Rust                  | Cargo           | :white_check_mark: | :white_check_mark:  | :x: [^5]             |
 | .NET                  | NuGet           | :white_check_mark: | :white_check_mark:  | :white_check_mark:   |
 
 
@@ -38,11 +38,7 @@ Download the latest `sfw` binaries from the [releases page](https://github.com/S
 ## Footnotes
 
 [^1] Poetry has issues utilizing an HTTP proxy for package management requests. It is not supported at this time.
-
 [^2] Unfortunately, Maven and Gradle require manual editing of configuration files in order to configure a proxy. For that reason, they are unsupported by `sfw` running in wrapper mode.
-
 [^3] Maven and Gradle rely on a HTTP library that does not support TLS for HTTP proxy connections (the Socket Firewall URL). However, HTTPS to the destination is supported. It is recommended to configure this for on-prem, where per-request Socket Firewall configuration can be sent unencrypted in the initial CONNECT without security concerns.
-
 [^4] Maven and Gradle rely on a HTTP library that does not support TLS for HTTP proxy connections (the Socket Firewall URL). However, HTTPS to the destination is supported. It is recommended to that Ruby users should interact with Socket Firewall through the CLI wrapper or via an on-prem service instance.
-
 [^5] Cargo has trouble interacting with a TLS-encrypted proxy. Traffic sent to and received by the remote registry will be encrypted, but initial per-request Socket Firewall config may be sent unencrypted. We recommend Cargo users to use the CLI wrapper or an on-prem HTTP service instance.

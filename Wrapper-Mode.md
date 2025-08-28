@@ -2,6 +2,10 @@
 
 Socket Firewall's wrapper mode provides the simplest way to run package manager commands through the security proxy. In this mode, the CLI automatically handles proxy setup, certificate generation, environment configuration, and cleanup - requiring minimal configuration from the user.
 
+## Installation
+
+There is not currently a formal installation mechanism. Simply download the latest `sfw` binaries from the [releases page](https://github.com/SocketDev/firewall-release/releases), rename to `sfw` or `sfw.exe`, set as executable (on Linux/Mac), and place it somewhere in your PATH.
+
 ## Basic Usage
 
 Run any package manager command through the proxy:
