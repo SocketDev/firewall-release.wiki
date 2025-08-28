@@ -10,7 +10,7 @@ Socket Firewall is an HTTP/HTTPS proxy server that intercepts package manager re
 | JavaScript/TypeScript | pnpm            | :white_check_mark: | :white_check_mark:  | :white_check_mark:   |
 | Python                | uv              | :white_check_mark: | :white_check_mark:  | :white_check_mark:   |
 | Python                | pip             | :white_check_mark: | :white_check_mark:  | :white_check_mark:   |
-| Python                | Poetry          | :x: [^1]           | :x: [^1]            | :x: [^1]             |
+| Python                | Poetry          | [:x:](## "your hover text")           | :x: [^1]            | :x: [^1]             |
 | Go                    | Go Modules      | :white_check_mark: | :white_check_mark:  | :white_check_mark:   |
 | Java                  | Maven           | :x: [^2]           | :white_check_mark:  | :x: [^3]             |
 | Java                  | Gradle          | :x: [^2]           | :white_check_mark:  | :x: [^3]             |
