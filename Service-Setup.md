@@ -24,13 +24,42 @@ sfw --service
 
 ## Docker Deployment
 
-Use the provided Docker Compose configuration:
+The Socket Firewall docker image can be used for running on-prem. It can be found on [Docker Hub](https://hub.docker.com/repository/docker/socketdev/socket-firewall/general).
 
-```bash
-# Build and start the service
-docker compose -f docker/docker-compose.yml up --build
+To ensure you have access to the image on Docker Hub, please run `docker manifest inspect socketdev/socket-firewall:latest`. If you see an `no such manifest` message, make sure you are logged in with `docker login`.
 
-# The proxy will be available on port 4003, by default
+You can use the following Docker Compose file as a starting point:
+
+```yaml
+name: socket-firewall
+services:
+  firewall:
+    image: socketdev/socket-firewall:latest
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - SFW_HTTP_PORT=80
+      - SFW_HTTPS_PORT=443
+      - SFW_HOSTNAME=host.docker.internal
+      - SFW_CA_CERT_PATH=/app/certs/ca.crt
+      - SFW_CA_KEY_PATH=/app/certs/ca.key
+    volumes:
+      # You need to generate these and provide in PEM format
+      - path/to/socketFirewallCa.crt:/app/certs/ca.crt:ro
+      - path/to/socketFirewallCa.key:/app/certs/ca.key:ro
+    secrets:
+      - dot-env-secrets
+    healthcheck:
+      test: ["CMD", "nc", "-w", "1", "-z", "localhost", "443"]
+      interval: 5s
+      timeout: 2s
+      retries: 5
+
+secrets:
+  dot-env-secrets:
+    # Should include your SOCKET_API_TOKEN as an entry in dotenv format
+    file: ./.env.secrets
 ```
 
 ## Configuration Files
