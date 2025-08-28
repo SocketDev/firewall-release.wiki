@@ -1,12 +1,44 @@
 # Socket Firewall Documentation
 
-Welcome to the Socket Firewall documentation wiki.
+Socket Firewall is an HTTP/HTTPS proxy server that intercepts package manager requests and enforces security policies by blocking dangerous packages. It supports npm, PyPI, Maven, Go modules, RubyGems, Cargo, and NuGet registries.
 
-## Setup Guides
+## Support Matrix
+| Ecosystem             | Package Manager | Wrapper Mode       | Service Mode - HTTP | Service Mode - HTTPS |
+| --------------------- | --------------- | ------------------ | ------------------- | -------------------- |
+| JavaScript/TypeScript | npm             | :white_check_mark: | :white_check_mark:  | :white_check_mark:   |
+| JavaScript/TypeScript | yarn            | :white_check_mark: | :white_check_mark:  | :white_check_mark:   |
+| JavaScript/TypeScript | pnpm            | :white_check_mark: | :white_check_mark:  | :white_check_mark:   |
+| Python                | uv              | :white_check_mark: | :white_check_mark:  | :white_check_mark:   |
+| Python                | pip             | :white_check_mark: | :white_check_mark:  | :white_check_mark:   |
+| Python                | Poetry          | :x: [^1]           | :x: [^1]            | :x: [^1]             |
+| Go                    | Go Modules      | :white_check_mark: | :white_check_mark:  | :white_check_mark:   |
+| Java                  | Maven           | :x: [^2]           | :white_check_mark:  | :x: [^3]             |
+| Java                  | Gradle          | :x: [^2]           | :white_check_mark:  | :x: [^3]             |
+| Ruby                  | gem             | :white_check_mark: | :white_check_mark:  | :x: [^4]             |
+| Ruby                  | Bundler         | :white_check_mark: | :white_check_mark:  | :x: [^4]             |
+| Rust                  | Cargo           | :white_check_mark: | :white_check_mark:  | :x: [^5]             |
+| .NET                  | NuGet           | :white_check_mark: | :white_check_mark:  | :white_check_mark:   |
 
-- [Client Setup](Client-Setup)
-- [Service Setup](Service-Setup)
 
 ## Downloads
 
-Visit the [releases page](https://github.com/socketdev/firewall-release/releases) to download the latest binaries.
+Download the latest `sfw` binaries from the [releases page](https://github.com/SocketDev/firewall-release/releases). We provide builds for:
+- Linux (Intel/AMD)
+- macOS (Intel)
+- macOS (Apple Silicon)
+- Windows
+
+## Setup and Usage Guides
+
+- [Wrapper Mode](Wrapper-Mode.md) - Run package manager commands through the proxy with automatic configuration
+- Server and Client Setup
+  - [Service Setup](Service-Setup.md) - Run Socket Firewall as a persistent service
+  - [Client Setup](Client-Setup.md) - Configure clients to use the Socket Firewall proxy
+
+## Footnotes
+
+[^1] Poetry has issues utilizing an HTTP proxy for package management requests. It is not supported at this time.
+[^2] Unfortunately, Maven and Gradle require manual editing of configuration files in order to configure a proxy. For that reason, they are unsupported by `sfw` running in wrapper mode.
+[^3] Maven and Gradle rely on a HTTP library that does not support TLS for HTTP proxy connections (the Socket Firewall URL). However, HTTPS to the destination is supported. It is recommended to configure this for on-prem, where per-request Socket Firewall configuration can be sent unencrypted in the initial CONNECT without security concerns.
+[^4] Maven and Gradle rely on a HTTP library that does not support TLS for HTTP proxy connections (the Socket Firewall URL). However, HTTPS to the destination is supported. It is recommended to that Ruby users should interact with Socket Firewall through the CLI wrapper or via an on-prem service instance.
+[^5] Cargo has trouble interacting with a TLS-encrypted proxy. Traffic sent to and received by the remote registry will be encrypted, but initial per-request Socket Firewall config may be sent unencrypted. We recommend Cargo users to use the CLI wrapper or an on-prem HTTP service instance.

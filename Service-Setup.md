@@ -1,4 +1,46 @@
-<!-- TODO -->
+# Socket Firewall Service Setup
+
+Socket Firewall can run as a persistent service, making it ideal for Docker deployments, CI/CD pipeline integration, and environments where you need manual proxy configuration. In service mode, the proxy server runs continuously.
+
+## Service Mode Configuration
+
+Run Socket Firewall as a persistent service:
+
+```bash
+# Required environment variables for service mode
+export SOCKET_API_KEY=sktsec_your_api_key_here_api
+export SFW_HOSTNAME=your.proxy.hostname
+export SFW_CA_CERT_PATH=/path/to/ca.crt
+export SFW_CA_KEY_PATH=/path/to/ca.key
+
+# Optional environment variables (with defaults)
+export SFW_HTTP_PORT=80
+export SFW_HTTPS_PORT=443
+
+sfw --service
+```
+
+**Note:** These environment variables are only required for service mode. In wrapper mode, the CLI handles configuration automatically, requiring only the `SOCKET_API_KEY`.
+
+## Docker Deployment
+
+Use the provided Docker Compose configuration:
+
+```bash
+# Build and start the service
+docker compose -f docker/docker-compose.yml up --build
+
+# The proxy will be available on port 4003, by default
+```
+
+## Configuration Files
+
+The proxy loads configuration from multiple sources in order:
+1. `.sfw.config` (current directory)
+2. `.env.local` (current directory)  
+3. `.env` (current directory)
+4. `.sfw.config` (home directory)
+5. `/run/secrets/dot-env-secrets` (Docker secrets)
 
 ## Verify service is functioning correctly
 
