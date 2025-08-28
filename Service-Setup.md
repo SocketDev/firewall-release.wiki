@@ -41,7 +41,7 @@ services:
     environment:
       - SFW_HTTP_PORT=80
       - SFW_HTTPS_PORT=443
-      - SFW_HOSTNAME=host.docker.internal
+      - SFW_HOSTNAME=your.proxy.hostname
       - SFW_CA_CERT_PATH=/app/certs/ca.crt
       - SFW_CA_KEY_PATH=/app/certs/ca.key
     volumes:
@@ -79,9 +79,9 @@ You can accomplish this in the terminal:
 
 ```
 curl -v \
-  --proxy https://your-firewall-host \
-  --proxy-cacert /path/to/socketFirewallCa.crt \
-  --cacert /path/to/socketFirewallCa.crt \
+  --proxy https://your-firewall-host:443 \
+  --proxy-cacert path/to/socketFirewallCa.crt \
+  --cacert path/to/socketFirewallCa.crt \
   https://registry.npmjs.org/lodash/-/lodash-1.0.0.tgz
 ```
 
