@@ -52,6 +52,5 @@ SOCKET_API_KEY=sktsec_your_api_key_here_api
 
 The proxy loads configuration from multiple sources in this order:
 1. `.sfw.config` (current directory)
-2. `.env.local` (current directory) 
-3. `.env` (current directory)
-4. `.sfw.config` (home directory)
+2. `.sfw.config` (parent directories)
+3. `.sfw.config` (home directory)
