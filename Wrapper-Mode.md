@@ -14,9 +14,6 @@ Run any package manager command through the proxy:
 # Basic usage
 sfw npm install lodash
 sfw pip install requests
-
-# Check local package manager cache for policy violations
-sfw --check-cache npm install
 ```
 
 The CLI automatically:
