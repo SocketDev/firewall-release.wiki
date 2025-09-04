@@ -2,7 +2,15 @@
 
 Socket Firewall is an HTTP/HTTPS proxy server that intercepts package manager requests and enforces security policies by blocking dangerous packages. It supports npm, PyPI, Maven, Go modules, RubyGems, Cargo, and NuGet registries.
 
+<table>
+  <tr>
+  <td><img alt="Socket logo" src="./socket-square.svg" width="100" height="100"></td>
+  <td><b>Experimental:</b> This software is in beta and still undergoing regular changes. Additionally, use of this software requires a paid license; please contact Socket sales if you're interested in evaluating Socket Firewall.</td>
+  </tr>
+</table>
+
 ## Support Matrix
+
 | Ecosystem             | Package Manager | Wrapper Mode       | Service Mode - HTTP | Service Mode - HTTPS |
 | --------------------- | --------------- | ------------------ | ------------------- | -------------------- |
 | JavaScript/TypeScript | npm             | :white_check_mark: | :white_check_mark:  | :white_check_mark:   |
@@ -41,7 +49,7 @@ The Socket Firewall docker image can be used for running on-prem. It can be foun
 
 ## Footnotes
 
-1. Poetry has issues utilizing an HTTP proxy for package management requests. It is not supported at this time.
+1. Poetry has issues utilizing a proxy for package management requests. Poetry is not supported at this time.
 2. Unfortunately, Maven and Gradle require manual editing of configuration files in order to configure a proxy. For that reason, they are unsupported by `sfw` running in wrapper mode.
 3. Maven and Gradle rely on a HTTP library that does not support TLS for HTTP proxy connections (the Socket Firewall URL). However, HTTPS to the destination is supported. It is recommended to configure this for on-prem, where per-request Socket Firewall configuration can be sent unencrypted in the initial CONNECT without security concerns.
 4. Maven and Gradle rely on a HTTP library that does not support TLS for HTTP proxy connections (the Socket Firewall URL). However, HTTPS to the destination is supported. It is recommended to that Ruby users should interact with Socket Firewall through the CLI wrapper or via an on-prem service instance.
