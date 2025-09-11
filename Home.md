@@ -36,10 +36,6 @@ Download the latest `sfw` binaries from the [releases page](https://github.com/S
 - macOS (Apple Silicon)
 - Windows
 
-## Docker
-
-The Socket Firewall docker image can be used for running on-prem. It can be found on [Docker Hub](https://hub.docker.com/repository/docker/socketdev/socket-firewall/general).
-
 ## Setup and Usage Guides
 
 - [Wrapper Mode](Wrapper-Mode) - Run package manager commands through the proxy with automatic configuration
