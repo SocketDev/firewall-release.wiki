@@ -32,6 +32,7 @@ The only required configuration is your Socket API token, which can be set in on
 
 #### Environment Variable
 ```bash
+# Required scopes: packages, entitlements:list
 export SOCKET_API_KEY=sktsec_your_api_key_here_api
 sfw npm install lodash
 ```
@@ -40,6 +41,7 @@ sfw npm install lodash
 Create a `.sfw.config` file in your project directory or home directory:
 
 ```bash
+# Required scopes: packages, entitlements:list
 SOCKET_API_KEY=sktsec_your_api_key_here_api
 ```
 
