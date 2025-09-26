@@ -40,8 +40,6 @@ services:
       - "80:80"
       - "443:443"
     environment:
-      - SFW_HTTP_PORT=80
-      - SFW_HTTPS_PORT=443
       - SFW_HOSTNAME=your.proxy.hostname
       - SFW_CA_CERT_PATH=/app/certs/ca.crt
       - SFW_CA_KEY_PATH=/app/certs/ca.key
@@ -62,6 +60,32 @@ secrets:
     # Should include your SOCKET_API_KEY as an entry in dotenv format
     # Required scopes: packages, entitlements:list
     file: ./.env.secrets
+```
+
+The corresponding example `Dockerfile`:
+
+```
+FROM debian:bullseye-slim
+
+# netcat included for healthcheck
+RUN apt-get update && apt-get install -y netcat-openbsd \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+RUN mkdir -p /app/certs /run/secrets
+
+COPY ./sfw /usr/local/bin/sfw
+COPY ./ca.crt /app/certs/ca.crt
+COPY ./ca.key /app/certs/ca.key
+
+ENV SFW_HTTP_PORT=80
+ENV SFW_HTTPS_PORT=443
+EXPOSE 80
+EXPOSE 443
+
+ENTRYPOINT ["/usr/local/bin/sfw", "--service"] 
+
 ```
 
 ## Configuration Files
