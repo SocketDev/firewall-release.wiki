@@ -35,7 +35,9 @@ You can use the following Docker Compose file as a starting point:
 name: socket-firewall
 services:
   firewall:
-    image: socketdev/socket-firewall:latest
+    build:
+      context: .
+      dockerfile: ./Dockerfile
     ports:
       - "80:80"
       - "443:443"
