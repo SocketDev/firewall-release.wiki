@@ -25,11 +25,41 @@ sfw --service
 
 ## Docker Deployment
 
-The Socket Firewall docker image can be used for running on-prem. It can be found on [Docker Hub](https://hub.docker.com/repository/docker/socketdev/socket-firewall/general).
+Here is an example `Dockerfile` for building and running Socket Firewall in your environment:
 
-To ensure you have access to the image on Docker Hub, please run `docker manifest inspect socketdev/socket-firewall:latest`. If you see an `no such manifest` message, make sure you are logged in with `docker login`.
+```
+FROM debian:bullseye-slim
 
-You can use the following Docker Compose file as a starting point:
+# netcat included for healthcheck
+RUN apt-get update && apt-get install -y netcat-openbsd \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+RUN mkdir -p /app/certs /run/secrets
+
+RUN curl -L "https://github.com/SocketDev/sfw-free/releases/latest/download/sfw-free-linux-x86_64" -o ./sfw
+RUN chmod +x ./sfw
+RUN mv ./sfw /usr/local/bin/sfw
+
+COPY ./ca.crt /app/certs/ca.crt
+COPY ./ca.key /app/certs/ca.key
+
+ENV SFW_HTTP_PORT=80
+ENV SFW_HTTPS_PORT=443
+EXPOSE 80
+EXPOSE 443
+
+ENTRYPOINT ["/usr/local/bin/sfw", "--service"] 
+```
+
+It can be built like so:
+
+```bash
+docker build -t socket-firewall:latest -f Dockerfile .
+```
+
+Alternately, this Docker Compose file can be used as a starting point:
 
 ```yaml
 name: socket-firewall
@@ -62,32 +92,6 @@ secrets:
     # Should include your SOCKET_API_KEY as an entry in dotenv format
     # Required scopes: packages, entitlements:list
     file: ./.env.secrets
-```
-
-The corresponding example `Dockerfile`:
-
-```
-FROM debian:bullseye-slim
-
-# netcat included for healthcheck
-RUN apt-get update && apt-get install -y netcat-openbsd \
-    && rm -rf /var/lib/apt/lists/*
-
-WORKDIR /app
-
-RUN mkdir -p /app/certs /run/secrets
-
-COPY ./sfw /usr/local/bin/sfw
-COPY ./ca.crt /app/certs/ca.crt
-COPY ./ca.key /app/certs/ca.key
-
-ENV SFW_HTTP_PORT=80
-ENV SFW_HTTPS_PORT=443
-EXPOSE 80
-EXPOSE 443
-
-ENTRYPOINT ["/usr/local/bin/sfw", "--service"] 
-
 ```
 
 ## Configuration Files
