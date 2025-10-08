@@ -38,7 +38,7 @@ WORKDIR /app
 
 RUN mkdir -p /app/certs /run/secrets
 
-RUN curl -L "https://github.com/SocketDev/sfw-free/releases/latest/download/sfw-free-linux-x86_64" -o ./sfw
+RUN curl -L "https://github.com/SocketDev/firewall-release/releases/latest/download/sfw-linux-x86_64" -o ./sfw
 RUN chmod +x ./sfw
 RUN mv ./sfw /usr/local/bin/sfw
 
