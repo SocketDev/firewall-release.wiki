@@ -19,12 +19,12 @@ Socket Firewall is an HTTP/HTTPS proxy server that intercepts package manager re
 | Python                | uv              | :white_check_mark:         | :white_check_mark:  | :white_check_mark:   |
 | Python                | pip             | :white_check_mark:         | :white_check_mark:  | :white_check_mark:   |
 | Python                | Poetry          | :x: (1)                    | :x: (1)             | :x: (1)              |
+| Rust                  | Cargo           | :white_check_mark:         | :white_check_mark:  | :x: (6)              |
 | Go                    | Go Modules      | :large_orange_diamond: (2) | :white_check_mark:  | :white_check_mark:   |
-| Java                  | Maven           | :x: (3)                    | :white_check_mark:  | :x: (4)              |
-| Java                  | Gradle          | :x: (3)                    | :white_check_mark:  | :x: (4)              |
+| Java/Scala/Kotlin     | Maven           | :x: (3)                    | :white_check_mark:  | :x: (4)              |
+| Java/Scala/Kotlin     | Gradle          | :x: (3)                    | :white_check_mark:  | :x: (4)              |
 | Ruby                  | gem             | :white_check_mark:         | :white_check_mark:  | :x: (5)              |
 | Ruby                  | Bundler         | :white_check_mark:         | :white_check_mark:  | :x: (5)              |
-| Rust                  | Cargo           | :white_check_mark:         | :white_check_mark:  | :x: (6)              |
 | .NET                  | NuGet           | :white_check_mark:         | :white_check_mark:  | :white_check_mark:   |
 
 ## Downloads
