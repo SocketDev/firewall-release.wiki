@@ -14,9 +14,7 @@ export SFW_HOSTNAME=your.proxy.hostname
 export SFW_CA_CERT_PATH=/path/to/ca.crt
 export SFW_CA_KEY_PATH=/path/to/ca.key
 
-# Optional environment variables (with defaults)
-export SFW_HTTP_PORT=80
-export SFW_HTTPS_PORT=443
+# See the full list of configuration options in the documentation below
 
 sfw --service
 ```
