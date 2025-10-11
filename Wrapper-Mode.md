@@ -6,6 +6,14 @@ Socket Firewall's wrapper mode provides the simplest way to run package manager 
 
 There is not currently a formal installation mechanism. Simply download the latest `sfw` binaries from the [releases page](https://github.com/SocketDev/firewall-release/releases), rename to `sfw` or `sfw.exe`, set as executable (on Linux/Mac), and place it somewhere in your PATH.
 
+**Note:** Our application binaries are not currently signed. On MacOS, you may need to configure the OS to allow execution of `sfw`. You can accomplish like so:
+
+```bash
+xattr -dr com.apple.quarantine ./path/to/sfw
+```
+
+Once the `sfw` binaries are signed, this step will no longer be necessary.
+
 ## Basic Usage
 
 Run any package manager command through the proxy:
