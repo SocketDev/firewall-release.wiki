@@ -6,6 +6,8 @@ This guide explains how to configure various package managers to work with Socke
 
 Socket Firewall uses a custom Certificate Authority (CA) to intercept HTTPS traffic. Before configuring package managers, you need to install and trust the CA certificate.
 
+**Note:** If you're running Socket Firewall in service mode, you'll first need to generate the CA keypair and configure your service to use it. See [Generating Keys](Generating-Keys) for instructions on creating your CA keypair.
+
 ### Installing the CA Certificate
 
 #### Linux (Ubuntu/Debian)

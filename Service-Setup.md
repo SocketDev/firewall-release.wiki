@@ -19,6 +19,8 @@ export SFW_CA_KEY_PATH=/path/to/ca.key
 sfw --service
 ```
 
+**Note:** You need to generate a CA certificate and private key before running in service mode. See [Generating Keys](Generating-Keys) for instructions on creating your CA keypair.
+
 **Note:** These environment variables are only required for service mode. In wrapper mode, the CLI handles configuration automatically, requiring only the `SOCKET_API_KEY`.
 
 ## Docker Deployment
@@ -74,7 +76,8 @@ services:
       - SFW_CA_CERT_PATH=/app/certs/ca.crt
       - SFW_CA_KEY_PATH=/app/certs/ca.key
     volumes:
-      # You need to generate these and provide in PEM format
+      # You need to generate these and provide in PEM format; see
+      # Generating Keys documentation for instructions.
       - path/to/socketFirewallCa.crt:/app/certs/ca.crt:ro
       - path/to/socketFirewallCa.key:/app/certs/ca.key:ro
     secrets:
@@ -171,9 +174,10 @@ curl -v \
   --proxy-cacert path/to/socketFirewallCa.crt \
   --cacert path/to/socketFirewallCa.crt \
   https://registry.npmjs.org/lodash/-/lodash-1.0.0.tgz
+  -o output.tgz
 ```
 
-You should make sure to pick a package URL that you know will be filtered based on your Socket org preferences.
+**Important:** You should make sure to pick a package URL that you know will be filtered based on your Socket org preferences.
 
 If the CA is configured correctly, if the service is running, and if Socket determines the package should be blocked, you'll see output similar to the following:
 
