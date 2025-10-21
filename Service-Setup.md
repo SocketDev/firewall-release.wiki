@@ -30,8 +30,9 @@ Here is an example `Dockerfile` for building and running Socket Firewall in your
 ```
 FROM debian:bullseye-slim
 
-# netcat included for healthcheck
-RUN apt-get update && apt-get install -y netcat-openbsd \
+# netcat/curl included for healthcheck and fetching binaries
+RUN apt-get update \
+    && apt-get install -y netcat-openbsd curl \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -112,7 +113,7 @@ The proxy loads configuration from multiple sources in order:
 - `SFW_CA_CERT_PATH` (required, string): Path to a PEM-encoded CA certificate file.
 - `SFW_CA_KEY_PATH` (required, string): Path to a PEM-encoded CA key file.
 - `SFW_ALLOW_BAD_DESTINATION_CERT` (optional, `true`): Will ignore SSL errors when connecting to destination hosts. Must be set to the string `true` for the option to take effect.
-- `SFW_CUSTOM_REGISTRIES` (optional, string): A new-line delimited set of custom registry entries. See below for details.
+- `SFW_CUSTOM_REGISTRIES` (optional, string): A comma-delimited set of custom registry entries. See below for details.
 
 ### Custom Registries
 
@@ -153,6 +154,12 @@ export SFW_CUSTOM_REGISTRIES='npm:packages.example.com/npm-mirror'
 ```
 
 When configured in this way, Socket Firewall will intercept traffic to `packages.example.com` in the same way it does for standard public registries.
+
+Multiple prefixed registry entries are allowed. For example, the following configuration is valid:
+
+```bash
+export SFW_CUSTOM_REGISTRIES='npm:packages.example.com/npm-mirror,pypi:packages.example.com/pypi-mirror'
+```
 
 ## Blocked requests
 
