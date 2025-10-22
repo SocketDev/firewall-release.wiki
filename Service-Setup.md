@@ -2,7 +2,7 @@
 
 Socket Firewall can run as a persistent service, making it ideal for Docker deployments, CI/CD pipeline integration, and environments where you need manual proxy configuration. In service mode, the proxy server runs continuously.
 
-## Service Mode Configuration
+## Running the proxy service
 
 Run Socket Firewall as a persistent service:
 
@@ -96,70 +96,9 @@ secrets:
     file: ./.env.secrets
 ```
 
-## Configuration Files
+## Configuration
 
-The proxy loads configuration from multiple sources in order:
-1. `.sfw.config` (current directory)
-2. `.sfw.config` (parent directories)  
-4. `.sfw.config` (home directory)
-5. `/run/secrets/dot-env-secrets` (Docker secrets)
-
-## Configuration options
-
-- `SOCKET_API_KEY` (required, string): Socket API token.
-- `SFW_HTTP_PORT` (optional, number): Port on which to listen for HTTP CONNECT requests. Defaults to 80.
-- `SFW_HTTPS_PORT` (optional, number): Port on which to listen for HTTP CONNECT requests. Defaults to 443.
-- `SFW_HOSTNAME` (required, string): The hostname which will be used to address the proxy server.
-- `SFW_CA_CERT_PATH` (required, string): Path to a PEM-encoded CA certificate file.
-- `SFW_CA_KEY_PATH` (required, string): Path to a PEM-encoded CA key file.
-- `SFW_ALLOW_BAD_DESTINATION_CERT` (optional, `true`): Will ignore SSL errors when connecting to destination hosts. Must be set to the string `true` for the option to take effect.
-- `SFW_CUSTOM_REGISTRIES` (optional, string): A comma-delimited set of custom registry entries. See below for details.
-
-### Custom Registries
-
-As noted above, Socket Firewall can filter traffic for custom registries. Each entry must take the form `kind:fqdn` or `kind:fqdn/url-prefix`.
-
-Valid custom registry kinds are as follows:
-
-- `gem`
-- `golang`
-- `maven`
-- `npm`
-- `pypi`
-- `cargo`
-- `nuget`
-- `block` - all traffic to the specified host will be blocked
-- `wrap` - all traffic to the specified host will be blindly forwarded without inspecting requests
-
-The FQDN value should match the exact hostname that your package manager is configured to use.
-
-An optional URL prefix is allowed. Some private registry services support multiple types of package manager, determined by the first part of the path. For example, you might have an `.npmrc` file that looks something like this:
-
-```
-; The trailing slash is required
-registry=https://packages.example.com/npm-mirror/
-
-; Auth token scoped to the exact host + path prefix
-always-auth=true
-//packages.example.com/npm-mirror/:_authToken=${NPM_TOKEN}
-
-; You've installed the Socket Firewall CA locally, so you can trust the proxied TLS connection
-strict-ssl=true
-```
-
-If this were your npm configuration, the corresponding custom registry config would look like this:
-
-```bash
-export SFW_CUSTOM_REGISTRIES='npm:packages.example.com/npm-mirror'
-```
-
-When configured in this way, Socket Firewall will intercept traffic to `packages.example.com` in the same way it does for standard public registries.
-
-Multiple prefixed registry entries are allowed. For example, the following configuration is valid:
-
-```bash
-export SFW_CUSTOM_REGISTRIES='npm:packages.example.com/npm-mirror,pypi:packages.example.com/pypi-mirror'
-```
+For detailed information about all configuration options, see the [Configuration](Configuration) documentation.
 
 ## Blocked requests
 

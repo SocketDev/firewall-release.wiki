@@ -45,7 +45,8 @@ export SOCKET_API_KEY=sktsec_your_api_key_here_api
 sfw npm install lodash
 ```
 
-#### Configuration File
+#### Configuration
+
 Create a `.sfw.config` file in your project directory or home directory:
 
 ```bash
@@ -55,9 +56,4 @@ SOCKET_API_KEY=sktsec_your_api_key_here_api
 
 **Per-Repository Configuration:** Using configuration files allows you to set different API tokens for different repositories, enabling you to use different Socket organizations with distinct security policies on a per-project basis.
 
-### Configuration File Loading Order
-
-The proxy loads configuration from multiple sources in this order:
-1. `.sfw.config` (current directory)
-2. `.sfw.config` (parent directories)
-3. `.sfw.config` (home directory)
+For detailed information about all configuration options (including telemetry, custom registries, and more), see the [Configuration](Configuration) documentation.

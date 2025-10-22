@@ -42,6 +42,7 @@ Download the latest `sfw` binaries from the [releases page](https://github.com/S
   - [Generating Keys](Generating-Keys) - Generate CA certificate and private key for service mode
   - [Service Setup](Service-Setup) - Run Socket Firewall as a persistent service
   - [Client Setup](Client-Setup) - Configure clients to use the Socket Firewall proxy
+- [Configuration](Configuration) - Detailed configuration options for all modes
 
 ## Footnotes
 
