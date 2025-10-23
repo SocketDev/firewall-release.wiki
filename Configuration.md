@@ -18,121 +18,150 @@ SFW_HOSTNAME=your.proxy.hostname
 
 ## Configuration Options
 
-### Required Options
-
-#### `SOCKET_API_KEY` (string)
-
-Socket API token with required scopes: `packages`, `entitlements:list`.
-
-Get your API key from [socket.dev](https://socket.dev).
-
-```bash
-export SOCKET_API_KEY=sktsec_your_api_key_here_api
-```
-
-### Service Mode Required Options
-
-The following options are required *only* when running in service mode (`sfw --service`); they are not needed and should not be set when running wrapper mode:
-
-#### `SFW_HOSTNAME` (string)
-
-The hostname which will be used to address the proxy server.
-
-```bash
-export SFW_HOSTNAME=your.proxy.hostname
-```
-
-#### `SFW_CA_CERT_PATH` (string)
-
-Path to a PEM-encoded CA certificate file. See [Generating Keys](Generating-Keys) for instructions.
-
-```bash
-export SFW_CA_CERT_PATH=/path/to/ca.crt
-```
-
-#### `SFW_CA_KEY_PATH` (string)
-
-Path to a PEM-encoded CA key file. See [Generating Keys](Generating-Keys) for instructions.
-
-```bash
-export SFW_CA_KEY_PATH=/path/to/ca.key
-```
-
-### Optional Options
-
-#### `SFW_HTTP_PORT` (number)
-
-Port on which to listen for HTTP CONNECT requests. Defaults to `80`.
-
-```bash
-export SFW_HTTP_PORT=8080
-```
-
-#### `SFW_HTTPS_PORT` (number)
-
-Port on which to listen for HTTPS CONNECT requests. Defaults to `443`.
-
-```bash
-export SFW_HTTPS_PORT=8443
-```
-
-#### `SFW_ALLOW_BAD_DESTINATION_CERT` (boolean)
-
-Will ignore SSL errors when connecting to destination hosts. Must be set to the string `true` for the option to take effect.
-
-**Warning:** Only use this option if you understand the security implications.
-
-```bash
-export SFW_ALLOW_BAD_DESTINATION_CERT=true
-```
-
-#### `SFW_CUSTOM_REGISTRIES` (string)
-
-A comma-delimited set of custom registry entries. See [Custom Registries](#custom-registries) below for details.
-
-```bash
-export SFW_CUSTOM_REGISTRIES='npm:packages.example.com/npm-mirror,pypi:packages.example.com/pypi-mirror'
-```
-
-#### `SFW_UNKNOWN_HOST_ACTION` (string)
-
-Action to take when encountering unknown hosts. Valid values: `block`, `warn`, `ignore`. Defaults to `block`.
-
-```bash
-export SFW_UNKNOWN_HOST_ACTION=warn
-```
-
-#### `SFW_JSON_REPORT_PATH` (string)
-
-Path to write a JSON report of blocked packages.
-
-```bash
-export SFW_JSON_REPORT_PATH=/path/to/report.json
-```
-
-#### `SFW_DEBUG` (boolean)
-
-Enable debug logging. Must be set to the string `true` to enable.
-
-```bash
-export SFW_DEBUG=true
-```
-
-#### `SFW_TELEMETRY_DISABLED` (boolean)
-
-Disables telemetry reporting to Socket. Must be set to the string `true` to disable.
-
-```bash
-export SFW_TELEMETRY_DISABLED=true
-```
-
-#### `SFW_TELEMETRY_ENDPOINT` (string)
-
-Custom URL endpoint for telemetry data. Must be a valid URL. Defaults to `https://api.socket.dev/v0/telemetry`.
-
-```bash
-export SFW_TELEMETRY_ENDPOINT=https://custom.telemetry.endpoint/v0/telemetry
-```
+<table>
+  <thead>
+    <tr>
+      <th>Configuration Variable</th>
+      <th>Valid Modes</th>
+      <th>Is Required</th>
+      <th>Instructions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>SOCKET_API_KEY</code></td>
+      <td>✅ Service Mode<br>✅ Wrapper Mode</td>
+      <td>Yes</td>
+      <td>
+        Socket API token with required scopes: <code>packages</code>, <code>entitlements:list</code>.<br><br>
+        Get your API key from <a href="https://socket.dev">socket.dev</a>.<br><br>
+        <strong>Example:</strong><br>
+        <code>export SOCKET_API_KEY=sktsec_your_api_key_here_api</code>
+      </td>
+    </tr>
+    <tr>
+      <td><code>SFW_HOSTNAME</code></td>
+      <td>✅ Service Mode<br>❌ Wrapper Mode</td>
+      <td>Yes (service mode)</td>
+      <td>
+        The hostname which will be used to address the proxy server.<br><br>
+        <strong>Example:</strong><br>
+        <code>export SFW_HOSTNAME=your.proxy.hostname</code>
+      </td>
+    </tr>
+    <tr>
+      <td><code>SFW_CA_CERT_PATH</code></td>
+      <td>✅ Service Mode<br>❌ Wrapper Mode</td>
+      <td>Yes (service mode)</td>
+      <td>
+        Path to a PEM-encoded CA certificate file. See <a href="Generating-Keys">Generating Keys</a> for instructions.<br><br>
+        <strong>Example:</strong><br>
+        <code>export SFW_CA_CERT_PATH=/path/to/ca.crt</code>
+      </td>
+    </tr>
+    <tr>
+      <td><code>SFW_CA_KEY_PATH</code></td>
+      <td>✅ Service Mode<br>❌ Wrapper Mode</td>
+      <td>Yes (service mode)</td>
+      <td>
+        Path to a PEM-encoded CA key file. See <a href="Generating-Keys">Generating Keys</a> for instructions.<br><br>
+        <strong>Example:</strong><br>
+        <code>export SFW_CA_KEY_PATH=/path/to/ca.key</code>
+      </td>
+    </tr>
+    <tr>
+      <td><code>SFW_HTTP_PORT</code></td>
+      <td>✅ Service Mode<br>✅ Wrapper Mode</td>
+      <td>No</td>
+      <td>
+        Port on which to listen for HTTP CONNECT requests. Defaults to <code>80</code>.<br><br>
+        <strong>Example:</strong><br>
+        <code>export SFW_HTTP_PORT=8080</code>
+      </td>
+    </tr>
+    <tr>
+      <td><code>SFW_HTTPS_PORT</code></td>
+      <td>✅ Service Mode<br>✅ Wrapper Mode</td>
+      <td>No</td>
+      <td>
+        Port on which to listen for HTTPS CONNECT requests. Defaults to <code>443</code>.<br><br>
+        <strong>Example:</strong><br>
+        <code>export SFW_HTTPS_PORT=8443</code>
+      </td>
+    </tr>
+    <tr>
+      <td><code>SFW_ALLOW_BAD_DESTINATION_CERT</code></td>
+      <td>✅ Service Mode<br>✅ Wrapper Mode</td>
+      <td>No</td>
+      <td>
+        Will ignore SSL errors when connecting to destination hosts. Must be set to the string <code>true</code> for the option to take effect.<br><br>
+        <strong>Warning:</strong> Only use this option if you understand the security implications.<br><br>
+        <strong>Example:</strong><br>
+        <code>export SFW_ALLOW_BAD_DESTINATION_CERT=true</code>
+      </td>
+    </tr>
+    <tr>
+      <td><code>SFW_CUSTOM_REGISTRIES</code></td>
+      <td>✅ Service Mode<br>✅ Wrapper Mode</td>
+      <td>No</td>
+      <td>
+        A comma-delimited set of custom registry entries. See <a href="#custom-registries">Custom Registries</a> below for details.<br><br>
+        <strong>Example:</strong><br>
+        <code>export SFW_CUSTOM_REGISTRIES='npm:packages.example.com/npm-mirror,pypi:packages.example.com/pypi-mirror'</code>
+      </td>
+    </tr>
+    <tr>
+      <td><code>SFW_UNKNOWN_HOST_ACTION</code></td>
+      <td>✅ Service Mode<br>✅ Wrapper Mode</td>
+      <td>No</td>
+      <td>
+        Action to take when encountering unknown hosts. Valid values: <code>block</code>, <code>warn</code>, <code>ignore</code>. Defaults to <code>block</code>.<br><br>
+        <strong>Example:</strong><br>
+        <code>export SFW_UNKNOWN_HOST_ACTION=warn</code>
+      </td>
+    </tr>
+    <tr>
+      <td><code>SFW_JSON_REPORT_PATH</code></td>
+      <td>✅ Service Mode<br>✅ Wrapper Mode</td>
+      <td>No</td>
+      <td>
+        Path to write a JSON report of blocked packages.<br><br>
+        <strong>Example:</strong><br>
+        <code>export SFW_JSON_REPORT_PATH=/path/to/report.json</code>
+      </td>
+    </tr>
+    <tr>
+      <td><code>SFW_DEBUG</code></td>
+      <td>✅ Service Mode<br>✅ Wrapper Mode</td>
+      <td>No</td>
+      <td>
+        Enable debug logging. Must be set to the string <code>true</code> to enable.<br><br>
+        <strong>Example:</strong><br>
+        <code>export SFW_DEBUG=true</code>
+      </td>
+    </tr>
+    <tr>
+      <td><code>SFW_TELEMETRY_DISABLED</code></td>
+      <td>✅ Service Mode<br>✅ Wrapper Mode</td>
+      <td>No</td>
+      <td>
+        Disables telemetry reporting to Socket. Must be set to the string <code>true</code> to disable.<br><br>
+        <strong>Example:</strong><br>
+        <code>export SFW_TELEMETRY_DISABLED=true</code>
+      </td>
+    </tr>
+    <tr>
+      <td><code>SFW_TELEMETRY_ENDPOINT</code></td>
+      <td>✅ Service Mode<br>✅ Wrapper Mode</td>
+      <td>No</td>
+      <td>
+        Custom URL endpoint for telemetry data. Must be a valid URL. Defaults to <code>https://api.socket.dev/v0/telemetry</code>.<br><br>
+        <strong>Example:</strong><br>
+        <code>export SFW_TELEMETRY_ENDPOINT=https://custom.telemetry.endpoint/v0/telemetry</code>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 ## Custom Registries
 
