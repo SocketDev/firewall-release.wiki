@@ -4,11 +4,14 @@ Socket Firewall Enterprise can be configured through environment variables or co
 
 ## Configuration Files
 
-The proxy loads configuration from multiple sources in order:
+By default, the proxy loads configuration from `.sfw.config` in your home directory and `/run/secrets/dot-env-secrets` (designed for use with Docker).
+
+If the `SFW_CONFIG_RELATIVE_PATHS` environment variable is set, Socket Firewall will load configuration from multiple sources in order:
+
 1. `.sfw.config` (current directory)
 2. `.sfw.config` (parent directories)  
 3. `.sfw.config` (home directory)
-4. `/run/secrets/dot-env-secrets` (Docker secrets)
+4. `/run/secrets/dot-env-secrets`
 
 Configuration files use dotenv format:
 ```bash
@@ -37,6 +40,16 @@ SFW_HOSTNAME=your.proxy.hostname
         Get your API key from <a href="https://socket.dev">socket.dev</a>.<br><br>
         <strong>Example:</strong><br>
         <code>export SOCKET_API_KEY=sktsec_your_api_key_here_api</code>
+      </td>
+    </tr>
+    <tr>
+      <td><code>SFW_CONFIG_RELATIVE_PATHS</code></td>
+      <td>✅ Service Mode<br>✅ Wrapper Mode</td>
+      <td>No</td>
+      <td>
+        Determines whether Firewall config will be loaded from paths relative to the current working directory. This is particularly useful if you're running in CLI wrapper mode and want to use different configurations for different local projects.<br><br>
+        <strong>Example:</strong><br>
+        <code>export SFW_CONFIG_RELATIVE_PATHS=true</code>
       </td>
     </tr>
     <tr>
