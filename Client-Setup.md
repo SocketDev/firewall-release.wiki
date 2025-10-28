@@ -122,6 +122,8 @@ npm config set https-proxy "https://your-firewall-host:https-port"
 export NODE_OPTIONS="--use-system-ca"
 ```
 
+**Note:** Firewall requires `npm` version 10 or higher. Previous versions of `npm` included an abstraction incompatible with how we intercept traffic.
+
 #### Yarn
 **Environment Variables:**
 ```bash
