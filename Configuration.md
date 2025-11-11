@@ -178,7 +178,7 @@ SFW_HOSTNAME=your.proxy.hostname
 
 ## Custom Registries
 
-Socket Firewall can filter traffic for custom registries. Each entry must take the form `kind:fqdn` or `kind:fqdn/url-prefix`.
+Socket Firewall can filter traffic for custom registries. Each entry must take the form `kind:fqdn`, `kind:fqdn/url-prefix`, `kind:protocol://fqdn`, or `kind:protocol://fqdn/url-prefix`.
 
 ### Valid Registry Kinds
 
@@ -219,6 +219,26 @@ export SFW_CUSTOM_REGISTRIES='npm:packages.example.com/npm-mirror'
 ```
 
 When configured in this way, Socket Firewall will intercept traffic to `packages.example.com` in the same way it does for standard public registries.
+
+### Protocol Override (Optional)
+
+By default, Socket Firewall determines whether to use HTTP or HTTPS based on the destination TCP port. However, you can explicitly specify the protocol by including it as a URL scheme:
+
+```bash
+# Force HTTPS even if connecting on a non-standard port
+export SFW_CUSTOM_REGISTRIES='npm:https://packages.example.com:8080'
+
+# Force HTTP
+export SFW_CUSTOM_REGISTRIES='npm:http://packages.example.com:3000'
+
+# Can be combined with URL prefix
+export SFW_CUSTOM_REGISTRIES='npm:https://packages.example.com/npm-mirror'
+
+# Without protocol (uses port-based detection)
+export SFW_CUSTOM_REGISTRIES='npm:packages.example.com'
+```
+
+This is useful when your custom registry uses non-standard ports or when you need to override the port-based protocol detection.
 
 ### Multiple Custom Registries
 
