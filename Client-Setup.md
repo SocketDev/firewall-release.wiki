@@ -35,8 +35,9 @@ sudo update-ca-trust
 # Add the CA certificate to the system keychain
 sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain /path/to/socketFirewallCa.crt
 
-# Verify the certificate was added
-security find-certificate -c "Socket Proxy CA" /Library/Keychains/System.keychain
+# Verify the certificate was added. You may need to replace "Socket" with the name you provided
+# when originally generating the CA key-pair.
+security find-certificate -c "Socket" /Library/Keychains/System.keychain
 ```
 
 ##### GUI Method (Alternative)
@@ -204,8 +205,8 @@ multiplexing = false
 **Configuration File:** Create `~/.gemrc`:
 ```yaml
 ---
-http_proxy: https://your-firewall-host:http-port
-https_proxy: https://your-firewall-host:http-port
+http_proxy: http://your-firewall-host:http-port
+https_proxy: http://your-firewall-host:http-port
 ```
 
 **Note:** RubyGems may not fully support HTTPS proxies. Use the HTTP port of Socket Firewall.
@@ -214,8 +215,8 @@ https_proxy: https://your-firewall-host:http-port
 **Configuration File:** Create `~/.gemrc`:
 ```yaml
 ---
-http_proxy: https://your-firewall-host:http-port
-https_proxy: https://your-firewall-host:http-port
+http_proxy: http://your-firewall-host:http-port
+https_proxy: http://your-firewall-host:http-port
 ```
 
 **Note:** Bundler cannot establish proxy connections with HTTPS endpoints. Use the HTTP port of Socket Firewall.
