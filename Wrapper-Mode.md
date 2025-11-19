@@ -57,3 +57,32 @@ SOCKET_API_KEY=sktsec_your_api_key_here_api
 **Per-Repository Configuration:** Using configuration files allows you to set different API tokens for different repositories, enabling you to use different Socket organizations with distinct security policies on a per-project basis.
 
 For detailed information about all configuration options (including telemetry, custom registries, and more), see the [Configuration](Configuration) documentation.
+
+## Caveats
+
+Yarn v3 users may run into issues; certain configuration variables are shared between Yarn v1 and v4, but throws errors for Yarn v3. You can utilize something like this bash function to get the behavior you want through aliasing:
+
+```bash
+ORIG_YARN=$(command -v yarn)
+
+yarn() {
+  # Yarn version can vary per-directory (corepack, project-local installs, etc.)
+  local yarn_version
+  yarn_version=$("$ORIG_YARN" --version 2>/dev/null | head -n1)
+
+  if [[ $yarn_version == 3.* ]]; then
+    # Yarn 3.x: rewrite env vars before launching real yarn
+    sfw env bash -c '
+      if [ -n "${YARN_HTTPS_CA_FILE_PATH-}" ]; then
+        YARN_CA_FILE_PATH=$YARN_HTTPS_CA_FILE_PATH
+        unset YARN_HTTPS_CA_FILE_PATH
+      fi
+
+      exec "$0" "$@"
+    ' "$ORIG_YARN" "$@"
+  else
+    # Non-3.x: just run the real yarn through sfw
+    sfw "$ORIG_YARN" "$@"
+  fi
+}
+```
