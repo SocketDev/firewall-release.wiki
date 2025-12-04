@@ -173,6 +173,70 @@ SFW_HOSTNAME=your.proxy.hostname
         <code>export SFW_TELEMETRY_ENDPOINT=https://custom.telemetry.endpoint/v0/telemetry</code>
       </td>
     </tr>
+    <tr>
+      <td><code>SFW_UPSTREAM_PROXY</code></td>
+      <td>✅ Service Mode<br>❌ Wrapper Mode</td>
+      <td>No</td>
+      <td>
+        HTTP proxy URL to route all outbound traffic through. Supports Basic authentication via credentials in the URL.<br><br>
+        All outbound HTTP/HTTPS requests and raw TCP/TLS connections will be tunneled through this proxy. This includes Socket API calls, package registry requests, and any other network traffic initiated by the firewall.<br><br>
+        <strong>Examples:</strong><br>
+        <code>export SFW_UPSTREAM_PROXY=http://proxy.example.com:3128</code><br>
+        <code>export SFW_UPSTREAM_PROXY=http://username:password@proxy.example.com:3128</code><br><br>
+        <strong>Important:</strong> The firewall will verify that the proxy is reachable at startup. If the proxy is unreachable, the firewall will fail to start with an error.\<br><br>
+        While this configuration option may be accepted by the CLI wrapper mode, it is not a tested workflow. If you need outbound proxy support for Firewall running in CLI wrapper mode, reach out to Socket support.
+      </td>
+    </tr>
+    <tr>
+      <td><code>SFW_SHARED_CACHE_HOST</code></td>
+      <td>✅ Service Mode<br>❌ Wrapper Mode</td>
+      <td>No</td>
+      <td>
+        Hostname for a shared Valkey/Redis cache. When configured, multiple firewall instances can share cached package check results, reducing API calls and improving performance in distributed deployments.<br><br>
+        <strong>Example:</strong><br>
+        <code>export SFW_SHARED_CACHE_HOST=valkey.example.com</code>
+      </td>
+    </tr>
+    <tr>
+      <td><code>SFW_SHARED_CACHE_PORT</code></td>
+      <td>✅ Service Mode<br>❌ Wrapper Mode</td>
+      <td>No</td>
+      <td>
+        Port for the shared Valkey/Redis cache. Defaults to <code>6379</code>.<br><br>
+        <strong>Example:</strong><br>
+        <code>export SFW_SHARED_CACHE_PORT=6379</code>
+      </td>
+    </tr>
+    <tr>
+      <td><code>SFW_SHARED_CACHE_PASSWORD</code></td>
+      <td>✅ Service Mode<br>❌ Wrapper Mode</td>
+      <td>No</td>
+      <td>
+        Password for authenticating with the shared Valkey/Redis cache.<br><br>
+        <strong>Example:</strong><br>
+        <code>export SFW_SHARED_CACHE_PASSWORD=your_cache_password</code>
+      </td>
+    </tr>
+    <tr>
+      <td><code>SFW_STALE_WHILE_REVALIDATE_TTL_MS</code></td>
+      <td>✅ Service Mode<br>❌ Wrapper Mode</td>
+      <td>No</td>
+      <td>
+        Time in milliseconds after which cached package check results are considered stale for performance optimization. Stale entries are returned immediately while a background refresh is triggered. Defaults to <code>600000</code> (10 minutes).<br><br>
+        <strong>Example:</strong><br>
+        <code>export SFW_STALE_WHILE_REVALIDATE_TTL_MS=300000</code>
+      </td>
+    </tr>
+    <tr>
+      <td><code>SFW_STALE_IF_ERROR_TTL_MS</code></td>
+      <td>✅ Service Mode<br>❌ Wrapper Mode</td>
+      <td>No</td>
+      <td>
+        Time in milliseconds that cached package check results remain usable as a fallback when the Socket API is unavailable. Entries within this TTL are returned when API calls fail. Defaults to <code>86400000</code> (24 hours).<br><br>
+        <strong>Example:</strong><br>
+        <code>export SFW_STALE_IF_ERROR_TTL_MS=43200000</code>
+      </td>
+    </tr>
   </tbody>
 </table>
 
