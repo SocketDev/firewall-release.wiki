@@ -154,16 +154,6 @@ SFW_HOSTNAME=your.proxy.hostname
       </td>
     </tr>
     <tr>
-      <td><code>SFW_TELEMETRY_DISABLED</code></td>
-      <td>✅ Service Mode<br>✅ Wrapper Mode</td>
-      <td>No</td>
-      <td>
-        Disables telemetry reporting to Socket. Must be set to the string <code>true</code> to disable.<br><br>
-        <strong>Example:</strong><br>
-        <code>export SFW_TELEMETRY_DISABLED=true</code>
-      </td>
-    </tr>
-    <tr>
       <td><code>SFW_TELEMETRY_ENDPOINT</code></td>
       <td>✅ Service Mode<br>✅ Wrapper Mode</td>
       <td>No</td>
@@ -215,6 +205,16 @@ SFW_HOSTNAME=your.proxy.hostname
         Password for authenticating with the shared Valkey/Redis cache.<br><br>
         <strong>Example:</strong><br>
         <code>export SFW_SHARED_CACHE_PASSWORD=your_cache_password</code>
+      </td>
+    </tr>
+    <tr>
+      <td><code>SFW_SILENCE_EMPTY_REPORTS</code></td>
+      <td>❌ Service Mode<br>✅ Wrapper Mode</td>
+      <td>No</td>
+      <td>
+        Suppresses the report output when no packages were blocked, allowed, or encountered errors. Must be set to the string <code>true</code> to enable.<br><br>
+        <strong>Example:</strong><br>
+        <code>export SFW_SILENCE_EMPTY_REPORTS=true</code>
       </td>
     </tr>
     <tr>
