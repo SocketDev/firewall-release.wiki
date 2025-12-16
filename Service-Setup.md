@@ -61,6 +61,12 @@ It can be built like so:
 docker build -t socket-firewall:latest -f Dockerfile .
 ```
 
+If you're using Alpine as your base image and running on arm64 architecture, one additional step must be added to your Dockerfile:
+
+```
+RUN apk add --no-cache libstdc++ libgcc
+```
+
 Alternately, this Docker Compose file can be used as a starting point:
 
 ```yaml

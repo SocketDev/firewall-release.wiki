@@ -144,6 +144,16 @@ SFW_HOSTNAME=your.proxy.hostname
       </td>
     </tr>
     <tr>
+      <td><code>SFW_REPORT_MESSAGE</code></td>
+      <td>✅ Service Mode<br>✅ Wrapper Mode</td>
+      <td>No</td>
+      <td>
+        Custom message to display in the report when packages are blocked. Useful for linking to internal documentation (Wiki, Confluence) or providing organization-specific guidance. The message is displayed exactly as provided in the "Need help?" section of the report.<br><br>
+        <strong>Example:</strong><br>
+        <code>export SFW_REPORT_MESSAGE="For internal guidance, see https://wiki.example.com/security/sfw"</code>
+      </td>
+    </tr>
+    <tr>
       <td><code>SFW_DEBUG</code></td>
       <td>✅ Service Mode<br>✅ Wrapper Mode</td>
       <td>No</td>
