@@ -109,14 +109,34 @@ openssl s_client -connect your-firewall-host:443 -prexit -CAfile ./path/to/socke
 ### Node.js Package Managers
 
 #### npm
-**Environment Variables:**
+
+npm supports configuration via the `npm config` command or by editing `.npmrc` files directly. The relevant config options are:
+
+- `proxy` - Proxy for outgoing HTTP requests
+- `https-proxy` - Proxy for outgoing HTTPS requests  
+- `cafile` - Path to a file containing CA signing certificates
+
+**Using npm config (recommended):**
 ```bash
 npm config set proxy "https://your-firewall-host:https-port"
 npm config set https-proxy "https://your-firewall-host:https-port"
-export NODE_EXTRA_CA_CERTS="/path/to/socketFirewallCa.crt"
+npm config set cafile "/path/to/socketFirewallCa.crt"
 ```
 
-**Alternative for Node.js > 23:**
+**Alternative: Editing .npmrc directly:**
+
+You can also add these settings to your `.npmrc` file (user-level at `~/.npmrc` or project-level at `.npmrc` in your project root):
+
+```ini
+proxy=https://your-firewall-host:https-port
+https-proxy=https://your-firewall-host:https-port
+cafile=/path/to/socketFirewallCa.crt
+```
+
+**Alternative for Node.js >= 23:**
+
+If you're using Node.js 23 or later, you can use the `--use-system-ca` flag instead of setting `cafile`, which tells Node.js to use the system's trusted CA certificates:
+
 ```bash
 npm config set proxy "https://your-firewall-host:https-port"
 npm config set https-proxy "https://your-firewall-host:https-port"
@@ -142,17 +162,47 @@ export NODE_OPTIONS="--use-system-ca"
 ```
 
 #### pnpm
-**Environment Variables:**
+
+pnpm uses the same `.npmrc` configuration file format as npm. The relevant config options are:
+
+- `proxy` / `http-proxy` - Proxy for outgoing HTTP requests
+- `https-proxy` - Proxy for outgoing HTTPS requests
+- `cafile` - Path to a file containing CA signing certificates
+
+**Using pnpm config (recommended):**
+```bash
+pnpm config set proxy "https://your-firewall-host:https-port"
+pnpm config set https-proxy "https://your-firewall-host:https-port"
+pnpm config set cafile "/path/to/socketFirewallCa.crt"
+```
+
+**Alternative: Editing .npmrc directly:**
+
+You can also add these settings to your `.npmrc` file (user-level at `~/.npmrc` or project-level at `.npmrc` in your project root):
+
+```ini
+proxy=https://your-firewall-host:https-port
+https-proxy=https://your-firewall-host:https-port
+cafile=/path/to/socketFirewallCa.crt
+```
+
+**Alternative: Using environment variables:**
+
+pnpm also respects standard proxy environment variables, though the `.npmrc` approach above is recommended for persistence:
+
 ```bash
 export HTTP_PROXY="https://your-firewall-host:https-port"
 export HTTPS_PROXY="https://your-firewall-host:https-port"
 export NODE_EXTRA_CA_CERTS="/path/to/socketFirewallCa.crt"
 ```
 
-**Alternative for Node.js > 23:**
+**Alternative for Node.js >= 23:**
+
+If you're using Node.js 23 or later, you can use the `--use-system-ca` flag instead of setting `cafile`:
+
 ```bash
-export HTTP_PROXY="https://your-firewall-host:https-port"
-export HTTPS_PROXY="https://your-firewall-host:https-port"
+pnpm config set proxy "https://your-firewall-host:https-port"
+pnpm config set https-proxy "https://your-firewall-host:https-port"
 export NODE_OPTIONS="--use-system-ca"
 ```
 

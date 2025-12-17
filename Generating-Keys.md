@@ -22,7 +22,7 @@ Socket Firewall needs two files in PEM format:
 Create a 2048-bit RSA private key:
 
 ```bash
-openssl genrsa -out ca.key 4096
+openssl genrsa -out ca.key 2048
 ```
 
 This creates `ca.key` in your current directory. Keep this file secure - anyone with access to it can impersonate your proxy.
@@ -85,7 +85,7 @@ Certificate:
         Subject: ...
         Subject Public Key Info:
             Public Key Algorithm: rsaEncryption
-                Public-Key: (4096 bit)
+                Public-Key: (2048 bit)
         X509v3 extensions:
             X509v3 Basic Constraints: critical
                 CA:TRUE
