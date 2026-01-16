@@ -254,6 +254,8 @@ SFW_HOSTNAME=your.proxy.hostname
 
 Socket Firewall can filter traffic for custom registries. Each entry must take the form `kind:fqdn`, `kind:fqdn/url-prefix`, `kind:protocol://fqdn`, or `kind:protocol://fqdn/url-prefix`.
 
+> 💡 **Tip:** Do not include the trailing slash (`/`) when setting custom registries.
+
 ### Valid Registry Kinds
 
 - `npm` - npm registry
