@@ -258,6 +258,8 @@ Socket Firewall can filter traffic for custom registries. Each entry must take t
 
 ### Valid Registry Kinds
 
+These inspect requests and enforce security policies for the corresponding ecosystem:
+
 - `npm` - npm registry
 - `pypi` - Python Package Index
 - `maven` - Maven repository
@@ -265,8 +267,12 @@ Socket Firewall can filter traffic for custom registries. Each entry must take t
 - `gem` - RubyGems registry
 - `cargo` - Rust crates registry
 - `nuget` - NuGet package registry
+
+#### Special Kinds
+
 - `block` - All traffic to the specified host will be blocked
-- `wrap` - All traffic to the specified host will be blindly forwarded without inspecting requests
+- `wrap` - TLS is terminated and re-encrypted by the proxy, but no package-level inspection is performed. The client must trust the Socket Firewall CA certificate. Use this for hosts that need to pass through the proxy and whose clients support custom CA configuration.
+- `bypass` - Traffic is forwarded directly to the destination without any TLS interception. The client sees the original destination certificate, not one signed by the Socket Firewall CA. Use this for clients that respect `HTTP_PROXY` but do not support custom CA certificates (e.g., `git` in some cases).
 
 ### FQDN Matching
 
