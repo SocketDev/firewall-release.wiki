@@ -103,6 +103,16 @@ SFW_HOSTNAME=your.proxy.hostname
       </td>
     </tr>
     <tr>
+      <td><code>SFW_BIND_ADDR</code></td>
+      <td>✅ Service Mode<br>❌ Wrapper Mode</td>
+      <td>No</td>
+      <td>
+        IP address or hostname the proxy server binds to. When unset, the server binds to all interfaces. Set to <code>127.0.0.1</code> to restrict the proxy to loopback-only access.<br><br>
+        <strong>Example:</strong><br>
+        <code>export SFW_BIND_ADDR=127.0.0.1</code>
+      </td>
+    </tr>
+    <tr>
       <td><code>SFW_ALLOW_BAD_DESTINATION_CERT</code></td>
       <td>✅ Service Mode<br>✅ Wrapper Mode</td>
       <td>No</td>
