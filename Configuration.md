@@ -228,13 +228,13 @@ SFW_HOSTNAME=your.proxy.hostname
       </td>
     </tr>
     <tr>
-      <td><code>SFW_SILENCE_EMPTY_REPORTS</code></td>
+      <td><code>SFW_VERBOSE</code></td>
       <td>❌ Service Mode<br>✅ Wrapper Mode</td>
       <td>No</td>
       <td>
-        Suppresses the report output when no packages were blocked, allowed, or encountered errors. Must be set to the string <code>true</code> to enable.<br><br>
+        Enables extra diagnostic output such as the "Protected by Socket Firewall" banner and package counts when no issues are detected. By default, the firewall only produces output when a request is blocked or an error occurs. Must be set to the string <code>true</code> to enable. Can also be set via the <code>--verbose</code> CLI flag.<br><br>
         <strong>Example:</strong><br>
-        <code>export SFW_SILENCE_EMPTY_REPORTS=true</code>
+        <code>export SFW_VERBOSE=true</code>
       </td>
     </tr>
     <tr>
