@@ -9,7 +9,7 @@ Run Socket Firewall as a persistent service:
 ```bash
 # Required environment variables for service mode
 # Required scopes: packages, entitlements:list
-export SOCKET_API_KEY=sktsec_your_api_key_here_api
+export SOCKET_API_TOKEN=sktsec_your_api_token_here_api
 export SFW_HOSTNAME=your.proxy.hostname
 export SFW_CA_CERT_PATH=/path/to/ca.crt
 export SFW_CA_KEY_PATH=/path/to/ca.key
@@ -21,7 +21,7 @@ sfw --service
 
 **Note:** You need to generate a CA certificate and private key before running in service mode. See [Generating Keys](Generating-Keys) for instructions on creating your CA keypair.
 
-**Note:** These environment variables are only required for service mode. In wrapper mode, the CLI handles configuration automatically, requiring only the `SOCKET_API_KEY`.
+**Note:** These environment variables are only required for service mode. In wrapper mode, the CLI handles configuration automatically, requiring only the `SOCKET_API_TOKEN`.
 
 ## Docker Deployment
 
@@ -98,7 +98,7 @@ services:
 
 secrets:
   dot-env-secrets:
-    # Should include your SOCKET_API_KEY as an entry in dotenv format
+    # Should include your SOCKET_API_TOKEN as an entry in dotenv format
     # Required scopes: packages, entitlements:list
     file: ./.env.secrets
 ```

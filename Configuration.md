@@ -15,7 +15,7 @@ If the `SFW_CONFIG_RELATIVE_PATHS` environment variable is set, Socket Firewall 
 
 Configuration files use dotenv format:
 ```bash
-SOCKET_API_KEY=sktsec_your_api_key_here_api
+SOCKET_API_TOKEN=sktsec_your_api_token_here_api
 SFW_HOSTNAME=your.proxy.hostname
 ```
 
@@ -32,14 +32,22 @@ SFW_HOSTNAME=your.proxy.hostname
   </thead>
   <tbody>
     <tr>
-      <td><code>SOCKET_API_KEY</code></td>
+      <td><code>SOCKET_API_TOKEN</code></td>
       <td>✅ Service Mode<br>✅ Wrapper Mode</td>
       <td>Yes</td>
       <td>
         Socket API token with required scopes: <code>packages</code>, <code>entitlements:list</code>.<br><br>
-        Get your API key from <a href="https://socket.dev">socket.dev</a>.<br><br>
+        Get your API token from <a href="https://socket.dev">socket.dev</a>.<br><br>
         <strong>Example:</strong><br>
-        <code>export SOCKET_API_KEY=sktsec_your_api_key_here_api</code>
+        <code>export SOCKET_API_TOKEN=sktsec_your_api_token_here_api</code><br><br>
+        <strong>Legacy aliases:</strong> The names below are accepted for back-compat. <code>SOCKET_API_TOKEN</code> wins if multiple are set; otherwise the first one in this order wins:
+        <ul>
+          <li><code>SOCKET_API_KEY</code> (firewall's previous canonical name)</li>
+          <li><code>SOCKET_CLI_API_TOKEN</code></li>
+          <li><code>SOCKET_CLI_API_KEY</code></li>
+          <li><code>SOCKET_SECURITY_API_TOKEN</code></li>
+          <li><code>SOCKET_SECURITY_API_KEY</code></li>
+        </ul>
       </td>
     </tr>
     <tr>
