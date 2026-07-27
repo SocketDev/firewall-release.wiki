@@ -347,3 +347,9 @@ Multiple prefixed registry entries are allowed. For example, the following confi
 ```bash
 export SFW_CUSTOM_REGISTRIES='npm:packages.example.com/npm-mirror,pypi:packages.example.com/pypi-mirror'
 ```
+
+### Overriding a Default Registry
+
+Socket Firewall ships with a built-in registry table covering the public registries of the supported ecosystems, so those hosts need no configuration. A custom entry whose FQDN matches a built-in registry **replaces** the built-in entry, so `SFW_CUSTOM_REGISTRIES` is also how you change the disposition of a default registry — `block:rubygems.org` to keep builds off it, or `wrap:rubygems.org` to let its traffic through without package inspection.
+
+> **Tip:** Overriding an inspected registry to `wrap` or `bypass` turns off package inspection for everything that host serves: its packages are no longer checked against your policy while the override is in place. Prefer keeping the ecosystem kind, and treat such overrides as temporary.

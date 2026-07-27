@@ -251,25 +251,40 @@ multiplexing = false
 
 ### Ruby Package Managers
 
+`gem` and Bundler read the same `~/.gemrc` file and honor the same proxy environment variables. Prefer `.gemrc`: with environment variables, Bundler needs `http_proxy` specifically — see the **Known Issue** under [Bundler](#bundler) below.
+
+**Note:** Point both tools at the HTTP port of Socket Firewall. Neither opens a TLS connection to the proxy itself, so a `https://` proxy URL is spoken as plaintext rather than TLS ([net/http added the capability](https://github.com/ruby/net-http/pull/55), but the HTTP stacks vendored by RubyGems and Bundler do not use it). HTTPS between Socket Firewall and the gem source is unaffected.
+
 #### RubyGems (gem)
 **Configuration File:** Create `~/.gemrc`:
 ```yaml
 ---
 http_proxy: http://your-firewall-host:http-port
-https_proxy: http://your-firewall-host:http-port
 ```
 
-**Note:** RubyGems may not fully support HTTPS proxies. Use the HTTP port of Socket Firewall.
+`http_proxy` is the only proxy key `.gemrc` has, and it does more than its name suggests:
+
+- RubyGems applies it to every fetch regardless of the URL scheme, so it covers `https://` gem sources.
+- It takes precedence over the proxy environment variables.
+- A `https_proxy:` key is **dead config** — nothing in RubyGems or Bundler reads it. Do not add one: if it is your only proxy setting, `gem` and Bundler connect directly to the gem source and never reach Socket Firewall at all.
+
+**Alternative: Environment variables:**
+```bash
+export http_proxy="http://your-firewall-host:http-port"
+export https_proxy="http://your-firewall-host:http-port"
+```
+
+Set both variables (Bundler needs `http_proxy`; see the **Known Issue** below). The uppercase `HTTP_PROXY`/`HTTPS_PROXY` spellings work as well, but RubyGems' vendored `net/http` warns that `HTTP_PROXY` is discouraged, so the lowercase form is quieter.
 
 #### Bundler
-**Configuration File:** Create `~/.gemrc`:
-```yaml
----
-http_proxy: http://your-firewall-host:http-port
-https_proxy: http://your-firewall-host:http-port
-```
 
-**Note:** Bundler cannot establish proxy connections with HTTPS endpoints. Use the HTTP port of Socket Firewall.
+**Configuration:** Bundler reads the same `~/.gemrc` file and the same environment variables as [RubyGems (gem)](#rubygems-gem) above.
+
+**Known Issue:** Configured by environment variable, Bundler needs `http_proxy` (or `HTTP_PROXY`) — `HTTPS_PROXY` alone silently leaves package metadata unproxied, because Bundler's vendored copy of `net-http-persistent` resolves the proxy for its metadata connection from `http_proxy`/`HTTP_PROXY` **only**.
+
+- **What breaks:** with only `https_proxy`/`HTTPS_PROXY` set, Bundler's compact index and dependency metadata requests go direct to `index.rubygems.org`, bypassing Socket Firewall — or fail with `Could not reach host index.rubygems.org` if direct egress is blocked — while `.gem` downloads still go through the proxy.
+- **What to do:** set both variables, or use the `.gemrc` `http_proxy:` key, which Bundler applies to its metadata connection and its `.gem` downloads alike.
+- **What is unaffected:** `.gemrc` configuration — this is an environment-variable-only failure mode — and the `sfw` wrapper, which sets all four proxy variables for you.
 
 ### Java Package Managers
 
@@ -325,7 +340,7 @@ Several package managers have limitations with HTTPS proxies:
 
 - **Cargo**: Limited HTTPS proxy support ([issue](https://github.com/rust-lang/cargo/issues/15376))
 - **Maven/Gradle**: Apache HttpClient doesn't support HTTPS through HTTPS proxy ([issue](https://issues.apache.org/jira/projects/HTTPCLIENT/issues/HTTPCLIENT-2369))
-- **RubyGems/Bundler**: Limited HTTPS proxy support
+- **RubyGems/Bundler**: Their vendored HTTP stacks never negotiate TLS with the proxy ([see above](#ruby-package-managers))
 
 For these tools, use the HTTP port of Socket Firewall instead of the HTTPS port.
 
@@ -334,5 +349,7 @@ For these tools, use the HTTP port of Socket Firewall instead of the HTTPS port.
 Most package managers respect standard HTTP proxy environment variables:
 - `HTTP_PROXY` / `http_proxy`
 - `HTTPS_PROXY` / `https_proxy`
+
+Always set both, even for registries reached only over HTTPS — not every tool reads both.
 
 Some tools have their own specific environment variables (e.g., `YARN_HTTP_PROXY`, `PIP_CERT`).
