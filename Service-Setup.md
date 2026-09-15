@@ -28,7 +28,7 @@ sfw --service
 Here is an example `Dockerfile` for building and running Socket Firewall in your environment:
 
 ```
-FROM debian:bullseye-slim
+FROM debian:bookworm-slim
 
 # netcat/curl included for healthcheck and fetching binaries
 RUN apt-get update \

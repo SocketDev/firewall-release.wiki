@@ -182,6 +182,16 @@ SFW_HOSTNAME=your.proxy.hostname
       </td>
     </tr>
     <tr>
+      <td><code>SFW_WINDOWS_RESOLVE_TIMEOUT_MS</code></td>
+      <td>❌ Service Mode<br>✅ Wrapper Mode</td>
+      <td>No</td>
+      <td>
+        Windows only. Timeout in milliseconds for the <code>powershell.exe</code> fallback used to resolve the wrapped command when it cannot be found on <code>PATH</code>/<code>PATHEXT</code> directly. Defaults to <code>10000</code>. Raise it on runners where PowerShell start-up is slow, such as Windows ARM under emulation. Non-numeric or non-positive values are ignored.<br><br>
+        <strong>Example:</strong><br>
+        <code>export SFW_WINDOWS_RESOLVE_TIMEOUT_MS=30000</code>
+      </td>
+    </tr>
+    <tr>
       <td><code>SFW_TELEMETRY_ENDPOINT</code></td>
       <td>✅ Service Mode<br>✅ Wrapper Mode</td>
       <td>No</td>
